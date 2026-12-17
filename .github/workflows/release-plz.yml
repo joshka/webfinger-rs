@@ -27,7 +27,7 @@ jobs:
       id-token: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -47,7 +47,7 @@ jobs:
           fi
           echo "path=$config" >> "$GITHUB_OUTPUT"
       - name: Run release-plz release
-        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b
+        uses: release-plz/action@v0.5.148
         with:
           command: release
           config: ${{ steps.release-config.outputs.path }}
@@ -75,7 +75,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -84,7 +84,7 @@ jobs:
         with:
           toolchain: stable
       - name: Run release-plz release-pr
-        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b
+        uses: release-plz/action@v0.5.148
         with:
           command: release-pr
           version: 0.3.160

@@ -3,6 +3,12 @@
   "extends": [
     "config:best-practices"
   ],
+  "ignorePresets": [
+    "helpers:pinGitHubActionDigests"
+  ],
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
   "semanticCommits": "enabled",
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
