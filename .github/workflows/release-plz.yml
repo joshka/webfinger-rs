@@ -54,6 +54,9 @@ jobs:
           version: 0.3.160
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Crates released together depend on each other's new versions, which are always newer than
+          # the minimum age in .cargo/config.toml.
+          CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE: allow
 
   release-pr:
     name: Release-plz PR
