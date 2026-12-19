@@ -14,7 +14,7 @@
     "dev:viewer": "wrangler dev --config wrangler.viewer.toml"
   },
   "devDependencies": {
-    "wrangler": "4.173.1"
+    "wrangler": "4.174.0"
   },
   "dependencies": {
     "htmx.org": "2.0.11"
