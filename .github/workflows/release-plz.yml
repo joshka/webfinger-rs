@@ -47,7 +47,7 @@ jobs:
           fi
           echo "path=$config" >> "$GITHUB_OUTPUT"
       - name: Run release-plz release
-        uses: release-plz/action@v0.5.148
+        uses: release-plz/action@v0.5.149
         with:
           command: release
           config: ${{ steps.release-config.outputs.path }}
@@ -84,7 +84,7 @@ jobs:
         with:
           toolchain: stable
       - name: Run release-plz release-pr
-        uses: release-plz/action@v0.5.148
+        uses: release-plz/action@v0.5.149
         with:
           command: release-pr
           version: 0.3.160
