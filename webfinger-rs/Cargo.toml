@@ -25,7 +25,6 @@ actix-web = { version = "4.6", optional = true, default-features = false }
 async-convert.workspace = true
 axum = { workspace = true, optional = true, features = ["json"] }
 http.workspace = true
-nutype.workspace = true
 percent-encoding.workspace = true
 reqwest = { workspace = true, optional = true, features = ["json"] }
 rustls = { workspace = true, optional = true }

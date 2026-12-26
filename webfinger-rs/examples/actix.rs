@@ -1,4 +1,5 @@
 use std::net::{Ipv4Addr, SocketAddr};
+use std::sync::Arc;
 
 use actix_web::{App, HttpServer, web};
 use color_eyre::Result;
@@ -59,7 +60,9 @@ fn tls_config() -> Result<ServerConfig> {
         .serialize_der()
         .try_into()
         .map_err(|s: &str| eyre!(s))?;
-    ServerConfig::builder()
+    ServerConfig::builder_with_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
+        .with_safe_default_protocol_versions()
+        .wrap_err("failed to select tls protocol versions")?
         .with_no_client_auth()
         .with_single_cert(vec![cert_chain], key_der)
         .wrap_err("failed to create tls config")
