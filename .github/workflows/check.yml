@@ -70,15 +70,28 @@ jobs:
       - name: Test docs
         run: cargo test --workspace --all-features --doc
 
-  os-check:
-    name: ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - macos-latest
-          - windows-latest
+  windows:
+    name: windows-latest
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: stable
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2.9.3
+      - name: Test workspace
+        run: cargo test --locked --all-features --all-targets
+
+  # Not listed in `required`: GitHub cancels macOS jobs when it has no runner for them, and that
+  # shouldn't block a merge. Check this job's result before merging.
+  macos:
+    name: macos-latest
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -302,7 +315,7 @@ jobs:
       - fmt
       - clippy
       - test
-      - os-check
+      - windows
       - check
       - doc
       - msrv
