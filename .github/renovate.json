@@ -30,6 +30,13 @@
       "automergeType": "branch"
     },
     {
+      "description": "Actions release often, so take compatible updates once a month",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "automerge": true,
+      "schedule": ["* * 1 * *"]
+    },
+    {
       "description": "One PR per ecosystem for non-major updates",
       "matchUpdateTypes": [
         "minor",
