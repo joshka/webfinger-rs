@@ -5,6 +5,12 @@ Release notes from 0.1.0 onward. Dates on pending releases are provisional.
 Earlier generated notes are retained in the
 [pre-0.1 archive](../docs/changelog-archive/README.md).
 
+## [0.1.3] - 2026-12-28
+
+### Dependencies
+
+- Remove unused nutype and fix the actix example for rustls ([#293](https://github.com/joshka/webfinger-rs/pull/293))
+
 ## [0.1.2] - 2026-11-26
 
 ### Fixed
