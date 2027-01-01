@@ -172,11 +172,11 @@ jobs:
         with:
           toolchain: stable
       - name: Install cargo-minimal-versions
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: cargo-minimal-versions
       - name: Install cargo-hack
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: cargo-hack
       - name: Cache Cargo dependencies
@@ -193,7 +193,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install cargo-deny
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: cargo-deny
       - name: Check advisories
@@ -208,7 +208,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install cargo-deny
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: cargo-deny
       - name: Check bans, licenses, and sources
@@ -227,7 +227,7 @@ jobs:
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Install zizmor
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: zizmor
       - name: Run actionlint
@@ -257,7 +257,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install typos
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: typos-cli
       - name: Check spelling
@@ -277,7 +277,7 @@ jobs:
           toolchain: stable
           components: llvm-tools-preview
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@v2.91.5
+        uses: taiki-e/install-action@v2.91.9
         with:
           tool: cargo-llvm-cov
       - name: Cache Cargo dependencies
@@ -287,7 +287,7 @@ jobs:
       - name: Record Rust version
         run: echo "RUST=$(rustc --version)" >> "$GITHUB_ENV"
       - name: Upload coverage
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}
