@@ -243,18 +243,7 @@ impl From<ViewerResponse> for WorkerResponseParts {
 }
 
 fn worker_method_to_http(method: worker::Method) -> http::Method {
-    match method {
-        worker::Method::Head => http::Method::HEAD,
-        worker::Method::Get => http::Method::GET,
-        worker::Method::Post => http::Method::POST,
-        worker::Method::Put => http::Method::PUT,
-        worker::Method::Patch => http::Method::PATCH,
-        worker::Method::Delete => http::Method::DELETE,
-        worker::Method::Options => http::Method::OPTIONS,
-        worker::Method::Connect => http::Method::CONNECT,
-        worker::Method::Trace => http::Method::TRACE,
-        worker::Method::Report => http::Method::from_bytes(b"REPORT").expect("REPORT is valid"),
-    }
+    http::Method::from_bytes(method.as_ref().as_bytes()).expect("Worker methods are valid")
 }
 
 #[cfg(test)]
