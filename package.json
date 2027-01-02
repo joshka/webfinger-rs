@@ -18,5 +18,10 @@
   },
   "dependencies": {
     "htmx.org": "2.0.11"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.4"
+    }
   }
 }
